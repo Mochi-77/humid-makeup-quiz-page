@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>湿热妆容测试｜测出你的妆容人格</title>
+  <style>
+    :root {
+      --bg: #fff7ee;
+      --bg-2: #f9fff8;
+      --card: #ffffff;
+      --ink: #4f3428;
+      --ink-soft: #856252;
+      --coral: #ff7f5f;
+      --coral-deep: #e65b3a;
+      --teal: #27a89a;
+      --teal-soft: #8ae2d7;
+      --gold: #d5a55a;
+      --line: #f1d6c3;
+      --shadow-lg: 0 18px 42px rgba(176, 101, 63, 0.18);
+      --shadow-md: 0 10px 24px rgba(168, 94, 55, 0.12);
+      --radius-xl: 30px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans", sans-serif;
+      background:
+        radial-gradient(circle at 7% 8%, rgba(255, 178, 138, 0.35) 0%, rgba(255, 178, 138, 0) 32%),
+        radial-gradient(circle at 94% 18%, rgba(93, 197, 181, 0.34) 0%, rgba(93, 197, 181, 0) 34%),
+        linear-gradient(160deg, var(--bg) 0%, #fffdf8 42%, var(--bg-2) 100%);
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.22;
+      background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0 9px, rgba(255, 255, 255, 0.28) 9px 18px);
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 24px 16px 62px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(241, 214, 195, 0.84);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 20px 28px;
+      margin-bottom: 16px;
+      background:
+        linear-gradient(145deg, rgba(255, 253, 249, 0.95) 0%, rgba(255, 244, 232, 0.96) 52%, rgba(236, 255, 252, 0.95) 100%);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 240px;
+      height: 240px;
+      right: -80px;
+      top: -90px;
+      background: radial-gradient(circle, rgba(255, 128, 91, 0.4) 0%, rgba(255, 128, 91, 0) 67%);
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      left: -70px;
+      bottom: -125px;
+      background: radial-gradient(circle, rgba(52, 173, 154, 0.35) 0%, rgba(52, 173, 154, 0) 68%);
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #edf9f6;
+      color: #277e71;
+      border: 1px solid #cbeee7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .lang-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #efd3c1;
+      border-radius: 999px;
+      padding: 6px 10px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lang-wrap label {
+      font-size: 0.78rem;
+      color: #8a6756;
+      font-weight: 700;
+    }
+
+    .lang-wrap select {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #6f4a38;
+      font-weight: 700;
+      font-size: 0.84rem;
+      min-width: 118px;
+      cursor: pointer;
+    }
+
+    .music-btn {
+      border: 1px solid #f2c9b0;
+      background: rgba(255, 255, 255, 0.9);
+      color: #a64f31;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: translateY(-1px);
+      border-color: #f0ae89;
+    }
+
+    .music-btn.active {
+      background: linear-gradient(135deg, #ffd8be 0%, #ffc39a 100%);
+      border-color: #f7ab82;
+      color: #753721;
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+      line-height: 1.2;
+      color: #5d382a;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 18px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 760px;
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hint {
+      font-size: 0.84rem;
+      color: #8a6654;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--coral) 0%, var(--coral-deep) 100%);
+      box-shadow: 0 12px 22px rgba(230, 91, 58, 0.28);
+    }
+
+    .btn-secondary {
+      color: #b65d3f;
+      background: #fff;
+      border: 1px solid #f2c5ad;
+    }
+
+    .quiz,
+    .result {
+      padding: 22px 16px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .quiz.active,
+    .result.active {
+      display: block;
+      animation: fadeUp 0.36s ease;
+    }
+
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 15px;
+      background: #ffe5d7;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffaf8a 0%, #ff825f 45%, #30b3a1 100%);
+      transition: width 0.35s ease;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.36s ease;
+    }
+
+    .question-title {
+      margin: 0 0 12px;
+      line-height: 1.5;
+      font-size: 1.16rem;
+      color: #614033;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      width: 100%;
+      position: relative;
+      text-align: left;
+      border: 1px solid #efd6c6;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, #fffcf8 0%, #fff5ed 100%);
+      color: #664638;
+      padding: 13px 14px 13px 48px;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .option-btn::before {
+      content: attr(data-letter);
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #ffe8da;
+      color: #8f5f4c;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid #ffd2bc;
+    }
+
+    .option-btn:hover {
+      transform: translateY(-1px);
+      border-color: #f2b290;
+      box-shadow: 0 9px 17px rgba(234, 126, 80, 0.14);
+    }
+
+    .option-btn.selected {
+      border-color: #f49570;
+      background: linear-gradient(145deg, #fff0e5 0%, #fff0e5 45%, #e8fbf8 100%);
+      box-shadow: 0 12px 22px rgba(230, 110, 68, 0.2);
+      font-weight: 700;
+    }
+
+    .option-btn.selected::before {
+      background: linear-gradient(135deg, #ff9f7b, #ff6e4f);
+      border-color: #ff8f6a;
+      color: #fff;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .actions .btn {
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 11px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #1d7f6f;
+      background: #ecfaf7;
+      border: 1px solid #cceee7;
+    }
+
+    .result h2 {
+      margin: 0 0 8px;
+      font-size: 1.58rem;
+      color: #5d3d30;
+    }
+
+    .lead {
+      margin: 0 0 16px;
+      line-height: 1.62;
+      color: #7f5f4f;
+    }
+
+    .block {
+      border: 1px solid #efdbc9;
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      margin-bottom: 10px;
+      background: linear-gradient(155deg, #fffaf4 0%, #fff3ea 57%, #f3fffb 100%);
+    }
+
+    .block h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: #b05e40;
+    }
+
+    .block p {
+      margin: 0;
+      line-height: 1.62;
+    }
+
+    .product-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid #ecd7c7;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-thumb {
+      aspect-ratio: 16 / 10;
+      background: #f1f1f1;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-meta {
+      padding: 9px 10px 11px;
+    }
+
+    .product-name {
+      margin: 0 0 4px;
+      font-size: 0.93rem;
+      color: #654335;
+      font-weight: 800;
+    }
+
+    .product-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #8d6b5b;
+      line-height: 1.42;
+    }
+
+    .source-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #9d7b68;
+    }
+
+    .index-wrap {
+      display: grid;
+      gap: 8px;
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 108px 1fr 38px;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.87rem;
+      color: #7f5f4f;
+    }
+
+    .index-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #ffe8da;
+      overflow: hidden;
+    }
+
+    .index-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff9d78 0%, #ff795a 44%, #2eb2a0 100%);
+      transition: width 0.55s ease;
+    }
+
+    .share-tip {
+      margin: 14px 0 12px;
+      text-align: center;
+      color: #8f6c5a;
+      font-size: 0.92rem;
+    }
+
+    .result-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 760px) {
+      .page-wrap {
+        padding: 34px 20px 72px;
+      }
+
+      .hero,
+      .quiz,
+      .result {
+        padding: 30px;
+      }
+
+      .question-title {
+        font-size: 1.24rem;
+      }
+
+      .result-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lang-wrap select {
+        min-width: 104px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrap">
+    <section class="hero card" id="hero">
+      <div class="hero-top">
+        <span class="chip" id="editionChip">SEA HUMID EDITION</span>
+        <div class="toolbar">
+          <div class="lang-wrap">
+            <label id="langLabel" for="langSelect">语言</label>
+            <select id="langSelect">
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+              <option value="id">Bahasa Indonesia</option>
+              <option value="th">ไทย</option>
+              <option value="vi">Tiếng Việt</option>
+              <option value="ms">Bahasa Melayu</option>
+            </select>
+          </div>
+          <button class="music-btn" id="musicToggle" type="button" aria-pressed="false">开启配乐</button>
+        </div>
+      </div>
+      <h1 id="heroTitle">湿热妆容测试</h1>
+      <p id="heroSubtitle">8个问题，测出你的妆容人格，匹配更适合你的上妆方案</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="startBtn" type="button">开始测试</button>
+        <span class="hint" id="heroHint">支持多语言切换，配乐可开关</span>
+      </div>
+    </section>
+
+    <section class="quiz card" id="quizSection">
+      <div class="quiz-head">
+        <span id="questionCounter">第 1 / 8 题</span>
+      </div>
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div id="questionBox" class="fade-in">
+        <h2 class="question-title" id="questionTitle"></h2>
+        <div class="options" id="optionsContainer"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-secondary" id="prevBtn" type="button">上一题</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">下一题</button>
+      </div>
+    </section>
+
+    <section class="result card" id="resultSection">
+      <span class="badge" id="resultBadge">你的妆容人格</span>
+      <h2 id="resultTitle"></h2>
+      <p class="lead" id="resultLead"></p>
+
+      <div class="block">
+        <h3 id="painHeading">痛点分析</h3>
+        <p id="resultPain"></p>
+      </div>
+
+      <div class="block">
+        <h3 id="adviceHeading">妆容建议</h3>
+        <p id="resultAdvice"></p>
+      </div>
+
+      <div class="block">
+        <h3 id="comboHeading">推荐组合</h3>
+        <ul class="product-grid" id="resultCombo"></ul>
+        <p class="source-note" id="sourceNote">图片来源：本地 tupian 文件夹</p>
+      </div>
+
+      <div class="block">
+        <h3 id="reasonHeading">推荐理由</h3>
+        <p id="resultReason"></p>
+      </div>
+
+      <div class="block">
+        <h3 id="indexHeading">妆容指数</h3>
+        <div class="index-wrap" id="indexWrap"></div>
+      </div>
+
+      <p class="share-tip" id="shareTip">把测试发给朋友，看看 TA 是哪种妆容人格</p>
+
+      <div class="result-actions">
+        <a id="ctaBtn" class="btn btn-primary" href="#">立即购买</a>
+        <button id="restartBtn" class="btn btn-secondary" type="button">重新测试</button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="bgm" src="./assets/4月18日.mp3" preload="metadata" loop></audio>
+
+  <script>
+    const uiText = {
+      zh: {
+        docTitle: "湿热妆容测试｜测出你的妆容人格",
+        edition: "SEA HUMID EDITION",
+        langLabel: "语言",
+        heroTitle: "湿热妆容测试",
+        heroSubtitle: "8个问题，测出你的妆容人格，匹配更适合你的上妆方案",
+        startBtn: "开始测试",
+        heroHint: "支持多语言切换，配乐可开关",
+        musicOn: "开启配乐",
+        musicOff: "关闭配乐",
+        qCounter: "第 {current} / {total} 题",
+        prev: "上一题",
+        next: "下一题",
+        viewResult: "查看结果",
+        chooseAlert: "请先选择一个选项，再继续下一题。",
+        resultBadge: "你的妆容人格",
+        painTitle: "痛点分析",
+        adviceTitle: "妆容建议",
+        comboTitle: "推荐组合",
+        reasonTitle: "推荐理由",
+        indexTitle: "妆容指数",
+        sourceNote: "图片来源：本地 tupian 文件夹",
+        shareTip: "把测试发给朋友，看看 TA 是哪种妆容人格",
+        buyNow: "立即购买",
+        restart: "重新测试",
+        indexStable: "妆容稳定",
+        indexQuick: "快速上手",
+        indexTrendy: "精致氛围",
+        indexFresh: "清爽自然"
+      },
+      en: {
+        docTitle: "Humid Makeup Quiz | Find Your Beauty Persona",
+        edition: "SEA HUMID EDITION",
+        langLabel: "Language",
+        heroTitle: "Humid Makeup Quiz",
+        heroSubtitle: "Answer 8 questions to discover your makeup persona and get a tailored routine.",
+        startBtn: "Start Quiz",
+        heroHint: "Multi-language supported, music can be toggled",
+        musicOn: "Play Music",
+        musicOff: "Pause Music",
+        qCounter: "Question {current} / {total}",
+        prev: "Previous",
+        next: "Next",
+        viewResult: "See Result",
+        chooseAlert: "Please choose an option before moving on.",
+        resultBadge: "Your Makeup Persona",
+        painTitle: "Pain Point",
+        adviceTitle: "Makeup Advice",
+        comboTitle: "Recommended Kit",
+        reasonTitle: "Why This Works",
+        indexTitle: "Style Index",
+        sourceNote: "Image source: local tupian folder",
+        shareTip: "Share this quiz and see which makeup persona your friends get",
+        buyNow: "Shop Now",
+        restart: "Retake Quiz",
+        indexStable: "Staying Power",
+        indexQuick: "Speed",
+        indexTrendy: "Refined Look",
+        indexFresh: "Freshness"
+      },
+      id: {
+        docTitle: "Tes Makeup Cuaca Lembap | Temukan Persona Makeupmu",
+        edition: "SEA HUMID EDITION",
+        langLabel: "Bahasa",
+        heroTitle: "Tes Makeup Cuaca Lembap",
+        heroSubtitle: "Jawab 8 pertanyaan untuk tahu persona makeupmu dan dapat rekomendasi yang cocok.",
+        startBtn: "Mulai Tes",
+        heroHint: "Mendukung multi-bahasa, musik bisa dinyalakan/matikan",
+        musicOn: "Nyalakan Musik",
+        musicOff: "Matikan Musik",
+        qCounter: "Pertanyaan {current} / {total}",
+        prev: "Sebelumnya",
+        next: "Berikutnya",
+        viewResult: "Lihat Hasil",
+        chooseAlert: "Pilih satu opsi dulu sebelum lanjut.",
+        resultBadge: "Persona Makeup Kamu",
+        painTitle: "Masalah Utama",
+        adviceTitle: "Saran Makeup",
+        comboTitle: "Paket Rekomendasi",
+        reasonTitle: "Alasan Rekomendasi",
+        indexTitle: "Indeks Gaya",
+        sourceNote: "Sumber gambar: folder lokal tupian",
+        shareTip: "Bagikan tes ini ke temanmu dan lihat persona makeup mereka",
+        buyNow: "Beli Sekarang",
+        restart: "Tes Ulang",
+        indexStable: "Ketahanan",
+        indexQuick: "Kecepatan",
+        indexTrendy: "Kesan Rapi",
+        indexFresh: "Kesegaran"
+      },
+      th: {
+        docTitle: "แบบทดสอบเมกอัพอากาศชื้น | หา Makeup Persona ของคุณ",
+        edition: "SEA HUMID EDITION",
+        langLabel: "ภาษา",
+        heroTitle: "แบบทดสอบเมกอัพอากาศชื้น",
+        heroSubtitle: "ตอบ 8 คำถาม เพื่อค้นหาบุคลิกการแต่งหน้าและเซ็ตที่เหมาะกับคุณ",
+        startBtn: "เริ่มทดสอบ",
+        heroHint: "รองรับหลายภาษา และเปิด/ปิดเพลงได้",
+        musicOn: "เปิดเพลง",
+        musicOff: "ปิดเพลง",
+        qCounter: "ข้อ {current} / {total}",
+        prev: "ก่อนหน้า",
+        next: "ถัดไป",
+        viewResult: "ดูผลลัพธ์",
+        chooseAlert: "กรุณาเลือกตัวเลือกก่อนไปข้อถัดไป",
+        resultBadge: "Makeup Persona ของคุณ",
+        painTitle: "ปัญหาหลัก",
+        adviceTitle: "คำแนะนำเมกอัพ",
+        comboTitle: "ชุดแนะนำ",
+        reasonTitle: "เหตุผลที่แนะนำ",
+        indexTitle: "ดัชนีลุค",
+        sourceNote: "แหล่งภาพ: โฟลเดอร์ท้องถิ่น tupian",
+        shareTip: "แชร์แบบทดสอบนี้ให้เพื่อน แล้วดูว่าเขาเป็น Persona แบบไหน",
+        buyNow: "ซื้อเลย",
+        restart: "ทำแบบทดสอบใหม่",
+        indexStable: "ความติดทน",
+        indexQuick: "ความรวดเร็ว",
+        indexTrendy: "ความเนี้ยบ",
+        indexFresh: "ความสดใส"
+      },
+      vi: {
+        docTitle: "Trắc nghiệm trang điểm thời tiết ẩm nóng | Tìm đúng phong cách của bạn",
+        edition: "SEA HUMID EDITION",
+        langLabel: "Ngôn ngữ",
+        heroTitle: "Trắc nghiệm trang điểm ẩm nóng",
+        heroSubtitle: "Trả lời 8 câu hỏi để tìm kiểu trang điểm phù hợp và bộ sản phẩm dành cho bạn.",
+        startBtn: "Bắt đầu",
+        heroHint: "Hỗ trợ đa ngôn ngữ, có thể bật/tắt nhạc",
+        musicOn: "Bật nhạc",
+        musicOff: "Tắt nhạc",
+        qCounter: "Câu {current} / {total}",
+        prev: "Câu trước",
+        next: "Câu tiếp",
+        viewResult: "Xem kết quả",
+        chooseAlert: "Vui lòng chọn một phương án trước khi tiếp tục.",
+        resultBadge: "Chân dung trang điểm của bạn",
+        painTitle: "Điểm đau",
+        adviceTitle: "Gợi ý trang điểm",
+        comboTitle: "Bộ sản phẩm gợi ý",
+        reasonTitle: "Vì sao phù hợp",
+        indexTitle: "Chỉ số phong cách",
+        sourceNote: "Nguồn ảnh: thư mục cục bộ tupian",
+        shareTip: "Gửi bài test này cho bạn bè để xem họ thuộc kiểu nào",
+        buyNow: "Mua ngay",
+        restart: "Làm lại",
+        indexStable: "Độ bền",
+        indexQuick: "Nhanh gọn",
+        indexTrendy: "Độ chỉn chu",
+        indexFresh: "Độ tươi nhẹ"
+      },
+      ms: {
+        docTitle: "Ujian Solekan Cuaca Lembap | Cari Persona Solekan Anda",
+        edition: "SEA HUMID EDITION",
+        langLabel: "Bahasa",
+        heroTitle: "Ujian Solekan Cuaca Lembap",
+        heroSubtitle: "Jawab 8 soalan untuk kenal pasti persona solekan dan set yang paling sesuai.",
+        startBtn: "Mula Ujian",
+        heroHint: "Sokong pelbagai bahasa, muzik boleh hidup/mati",
+        musicOn: "Main Muzik",
+        musicOff: "Henti Muzik",
+        qCounter: "Soalan {current} / {total}",
+        prev: "Sebelumnya",
+        next: "Seterusnya",
+        viewResult: "Lihat Keputusan",
+        chooseAlert: "Sila pilih satu pilihan sebelum meneruskan.",
+        resultBadge: "Persona Solekan Anda",
+        painTitle: "Masalah Utama",
+        adviceTitle: "Cadangan Solekan",
+        comboTitle: "Set Cadangan",
+        reasonTitle: "Kenapa Sesuai",
+        indexTitle: "Indeks Gaya",
+        sourceNote: "Sumber imej: folder tempatan tupian",
+        shareTip: "Kongsi ujian ini dengan kawan dan lihat persona solekan mereka",
+        buyNow: "Beli Sekarang",
+        restart: "Uji Semula",
+        indexStable: "Ketahanan",
+        indexQuick: "Kelajuan",
+        indexTrendy: "Kemasan Rapi",
+        indexFresh: "Rasa Segar"
+      }
+    };
+
+    const imageBank = {
+      blotting: "./tupian/吸油纸.png",
+      sponge: "./tupian/美妆蛋.jpg",
+      puff: "./tupian/小粉扑.jpg",
+      setting: "./tupian/定妆产品.jpg",
+      brow: "./tupian/一次性眉卡.jpg",
+      base: "./tupian/简易底妆产品.jpg",
+      mirror: "./tupian/随身小镜子.jpg",
+      brushes: "./tupian/精细刷具套装.jpg",
+      concealer: "./tupian/遮瑕产品.jpg",
+      foundation: "./tupian/轻薄粉底.jpg",
+      lightBase: "./tupian/轻薄底妆产品.jpg",
+      eyeshadow: "./tupian/基础眼影盘.jpg",
+      compact: "./tupian/便携粉扑.jpg"
+    };
+
+    const questions = [
+      {
+        title: {
+          zh: "第1题：你的日常环境更接近哪一种？",
+          en: "Q1: Which daily environment feels closest to your reality?",
+          id: "P1: Lingkungan harianmu paling mirip yang mana?",
+          th: "ข้อ 1: สภาพแวดล้อมประจำวันของคุณใกล้เคียงแบบไหน?",
+          vi: "Câu 1: Môi trường hằng ngày của bạn gần với kiểu nào nhất?",
+          ms: "Soalan 1: Persekitaran harian anda paling dekat dengan yang mana?"
+        },
+        options: [
+          {
+            type: "survivor",
+            text: {
+              zh: "A. 天气闷热，一出门就容易出汗出油",
+              en: "A. Hot and humid, I get sweaty and oily quickly",
+              id: "A. Cuaca panas lembap, wajah cepat berminyak dan berkeringat",
+              th: "A. อากาศร้อนชื้น หน้าเยิ้มและเหงื่อออกง่าย",
+              vi: "A. Thời tiết nóng ẩm, da dễ đổ dầu và mồ hôi",
+              ms: "A. Cuaca panas lembap, muka cepat berminyak dan berpeluh"
+            }
+          },
+          {
+            type: "lazy",
+            text: {
+              zh: "B. 节奏很快，早上没什么时间收拾",
+              en: "B. My mornings are rushed with little prep time",
+              id: "B. Pagi sangat sibuk, waktu dandan terbatas",
+              th: "B. ตอนเช้ารีบมาก มีเวลาแต่งหน้าน้อย",
+              vi: "B. Buổi sáng gấp gáp, ít thời gian chuẩn bị",
+              ms: "B. Pagi sangat sibuk, masa bersiap sangat terhad"
+            }
+          },
+          {
+            type: "trendy",
+            text: {
+              zh: "C. 经常拍照、出门见人，希望状态在线",
+              en: "C. I often take photos or meet people and want to look polished",
+              id: "C. Sering foto/bertemu orang, ingin selalu terlihat on point",
+              th: "C. ถ่ายรูปหรือเจอคนบ่อย อยากให้ลุคพร้อมเสมอ",
+              vi: "C. Thường chụp ảnh/gặp người khác, muốn luôn chỉn chu",
+              ms: "C. Kerap bergambar/berjumpa orang, mahu sentiasa nampak kemas"
+            }
+          },
+          {
+            type: "fresh",
+            text: {
+              zh: "D. 平时更重视舒服自然，不喜欢厚重妆感",
+              en: "D. I prefer comfort and natural makeup over heavy looks",
+              id: "D. Saya lebih suka riasan ringan dan natural",
+              th: "D. ชอบลุคสบายและเป็นธรรมชาติ ไม่ชอบเมกอัพหนา",
+              vi: "D. Mình thích lớp makeup nhẹ tự nhiên, không dày",
+              ms: "D. Saya lebih suka solekan ringan dan natural"
+            }
+          }
+        ]
+      },
+      {
+        title: {
+          zh: "第2题：你最常遇到的妆容困扰是什么？",
+          en: "Q2: What makeup issue bothers you most?",
+          id: "P2: Masalah makeup yang paling sering kamu alami apa?",
+          th: "ข้อ 2: ปัญหาเมกอัพที่เจอบ่อยที่สุดคืออะไร?",
+          vi: "Câu 2: Bạn gặp vấn đề trang điểm nào thường xuyên nhất?",
+          ms: "Soalan 2: Masalah solekan yang paling kerap anda alami ialah apa?"
+        },
+        options: [
+          {
+            type: "survivor",
+            text: {
+              zh: "A. 脸很快出油，妆容易花",
+              en: "A. My face gets oily fast and makeup breaks down",
+              id: "A. Wajah cepat berminyak dan makeup mudah luntur",
+              th: "A. หน้าเยิ้มเร็ว เมกอัพหลุดง่าย",
+              vi: "A. Da nhanh đổ dầu, makeup dễ trôi",
+              ms: "A. Muka cepat berminyak dan solekan mudah luntur"
+            }
+          },
+          {
+            type: "lazy",
+            text: {
+              zh: "B. 不太会化妆，步骤一多就放弃",
+              en: "B. Too many steps overwhelm me",
+              id: "B. Kalau langkah terlalu banyak, saya cepat menyerah",
+              th: "B. ขั้นตอนเยอะแล้วรู้สึกยาก เลยเลิกกลางทาง",
+              vi: "B. Quá nhiều bước nên mình dễ bỏ cuộc",
+              ms: "B. Jika langkah terlalu banyak, saya mudah putus asa"
+            }
+          },
+          {
+            type: "trendy",
+            text: {
+              zh: "C. 上镜时总觉得不够精致",
+              en: "C. I never feel refined enough on camera",
+              id: "C. Saat difoto, hasilnya terasa kurang rapi",
+              th: "C. เวลาออกกล้องยังรู้สึกไม่เนี้ยบพอ",
+              vi: "C. Lên ảnh vẫn thấy chưa đủ tinh tế",
+              ms: "C. Bila bergambar, hasilnya rasa kurang kemas"
+            }
+          },
+          {
+            type: "fresh",
+            text: {
+              zh: "D. 妆感稍微重一点就觉得闷、不舒服",
+              en: "D. Heavy makeup feels stuffy and uncomfortable",
+              id: "D. Makeup sedikit tebal saja sudah terasa tidak nyaman",
+              th: "D. ถ้าหนักขึ้นนิดเดียวก็รู้สึกอึดอัด",
+              vi: "D. Makeup nặng một chút là thấy bí da",
+              ms: "D. Solekan yang tebal sedikit pun terasa tidak selesa"
+            }
+          }
+        ]
+      },
+      {
+        title: {
+          zh: "第3题：如果只能优先解决一个问题，你最想解决哪一个？",
+          en: "Q3: If you could fix one thing first, what would it be?",
+          id: "P3: Jika hanya bisa menyelesaikan satu hal dulu, mana yang kamu pilih?",
+          th: "ข้อ 3: ถ้าแก้ได้แค่ 1 อย่างก่อน คุณอยากแก้อะไรที่สุด?",
+          vi: "Câu 3: Nếu chỉ ưu tiên xử lý một vấn đề, bạn chọn gì?",
+          ms: "Soalan 3: Jika hanya boleh selesaikan satu perkara dahulu, anda pilih apa?"
+        },
+        options: [
+          {
+            type: "survivor",
+            text: {
+              zh: "A. 防止脱妆和油光",
+              en: "A. Prevent meltdown and shine",
+              id: "A. Mencegah makeup luntur dan kilap minyak",
+              th: "A. กันเมกอัพหลุดและลดความมัน",
+              vi: "A. Ngăn trôi makeup và bóng dầu",
+              ms: "A. Cegah solekan luntur dan muka berkilat"
+            }
+          },
+          {
+            type: "lazy",
+            text: {
+              zh: "B. 用最短时间完成妆容",
+              en: "B. Finish makeup in the shortest time",
+              id: "B. Selesai makeup secepat mungkin",
+              th: "B. แต่งหน้าให้เสร็จในเวลาสั้นที่สุด",
+              vi: "B. Hoàn thành makeup trong thời gian ngắn nhất",
+              ms: "B. Siapkan solekan secepat mungkin"
+            }
+          },
+          {
+            type: "trendy",
+            text: {
+              zh: "C. 提升整体精致感和气色",
+              en: "C. Elevate overall polish and glow",
+              id: "C. Meningkatkan kesan rapi dan fresh",
+              th: "C. เพิ่มความเนี้ยบและความสดใสโดยรวม",
+              vi: "C. Nâng tổng thể chỉn chu và tươi tắn",
+              ms: "C. Naikkan kemasan rapi dan seri wajah"
+            }
+          },
+          {
+            type: "fresh",
+            text: {
+              zh: "D. 保持自然清爽、像没化一样",
+              en: "D. Keep it light and naturally fresh",
+              id: "D. Tetap natural dan ringan seperti bare-face",
+              th: "D. คงความเบาสบาย ดูธรรมชาติเหมือนไม่แต่ง",
+              vi: "D. Giữ lớp makeup nhẹ, tự nhiên như không trang điểm",
+              ms: "D. Kekal ringan dan natural seperti tidak bersolek"
+            }
+          }
+        ]
+      },
+      {
+        title: {
+          zh: "第4题：你更喜欢什么样的妆容风格？",
+          en: "Q4: Which makeup style do you prefer?",
+          id: "P4: Gaya makeup seperti apa yang paling kamu suka?",
+          th: "ข้อ 4: คุณชอบสไตล์เมกอัพแบบไหน?",
+          vi: "Câu 4: Bạn thích phong cách makeup nào hơn?",
+          ms: "Soalan 4: Gaya solekan mana yang anda lebih suka?"
+        },
+        options: [
+          {
+            type: "survivor",
+            text: {
+              zh: "A. 持久耐打、稳稳在线",
+              en: "A. Long-lasting and climate-proof",
+              id: "A. Tahan lama dan tetap stabil",
+              th: "A. ติดทนและเอาอยู่ทั้งวัน",
+              vi: "A. Bền màu, giữ vững suốt ngày",
+              ms: "A. Tahan lama dan kekal kemas"
+            }
+          },
+          {
+            type: "lazy",
+            text: {
+              zh: "B. 简单快速、立刻出门",
+              en: "B. Simple, quick, and out the door",
+              id: "B. Simpel, cepat, langsung berangkat",
+              th: "B. ง่าย เร็ว และพร้อมออกจากบ้าน",
+              vi: "B. Đơn giản, nhanh gọn, đi ngay",
+              ms: "B. Mudah, cepat, terus siap keluar"
+            }
+          },
+          {
+            type: "trendy",
+            text: {
+              zh: "C. 五官更立体、拍照更好看",
+              en: "C. Defined features and photo-ready finish",
+              id: "C. Fitur wajah lebih tegas dan lebih fotogenik",
+              th: "C. โครงหน้าชัดขึ้น ถ่ายรูปสวยขึ้น",
+              vi: "C. Đường nét rõ hơn, lên ảnh đẹp hơn",
+              ms: "C. Ciri wajah lebih menonjol, lebih cantik bergambar"
+            }
+          },
+          {
+            type: "fresh",
+            text: {
+              zh: "D. 干净自然、轻松舒服",
+              en: "D. Clean, natural, and breathable",
+              id: "D. Bersih, natural, dan nyaman",
+              th: "D. สะอาด เป็นธรรมชาติ และสบายผิว",
+              vi: "D. Sạch sẽ, tự nhiên, nhẹ mặt",
+              ms: "D. Bersih, natural dan selesa"
+            }
+          }
+        ]
+      },
+      {
+        title: {
+          zh: "第5题：你对化妆工具的态度更像哪一种？",
+          en: "Q5: Which statement fits your tool preference best?",
+          id: "P5: Sikapmu terhadap alat makeup lebih mirip yang mana?",
+          th: "ข้อ 5: ทัศนคติต่ออุปกรณ์แต่งหน้าของคุณตรงกับข้อไหนที่สุด?",
+          vi: "Câu 5: Cách bạn chọn dụng cụ makeup giống kiểu nào nhất?",
+          ms: "Soalan 5: Sikap anda terhadap alat solekan paling dekat dengan yang mana?"
+        },
+        options: [
+          {
+            type: "survivor",
+            text: {
+              zh: "A. 我需要能随身补妆、应对出油的工具",
+              en: "A. I need portable tools for quick touch-ups",
+              id: "A. Saya butuh alat portable untuk touch-up saat berminyak",
+              th: "A. ต้องการอุปกรณ์พกพาไว้เติมเมกอัพระหว่างวัน",
+              vi: "A. Mình cần dụng cụ mang theo để dặm nhanh",
+              ms: "A. Saya perlukan alat mudah alih untuk touch-up segera"
+            }
+          },
+          {
+            type: "lazy",
+            text: {
+              zh: "B. 我想要简单好上手、不容易出错的工具",
+              en: "B. I want beginner-friendly, mistake-proof tools",
+              id: "B. Saya mau alat yang mudah dipakai dan minim salah",
+              th: "B. อยากได้อุปกรณ์ใช้ง่าย พลาดยาก",
+              vi: "B. Muốn dụng cụ dễ dùng, khó sai",
+              ms: "B. Mahu alat yang mudah digunakan dan kurang risiko silap"
+            }
+          },
+          {
+            type: "trendy",
+            text: {
+              zh: "C. 我愿意用更细致的工具把妆画得更精致",
+              en: "C. I use detail tools for a more refined finish",
+              id: "C. Saya mau alat detail agar hasil lebih rapi",
+              th: "C. ยอมใช้อุปกรณ์ละเอียดเพื่อให้ลุคเนี้ยบขึ้น",
+              vi: "C. Sẵn sàng dùng dụng cụ chi tiết để makeup tinh hơn",
+              ms: "C. Saya sanggup guna alat lebih detail untuk hasil lebih kemas"
+            }
+          },
+          {
+            type: "fresh",
+            text: {
+              zh: "D. 我只想要日常够用、轻便不复杂的工具",
+              en: "D. I only need light and practical daily tools",
+              id: "D. Cukup alat ringan dan praktis untuk sehari-hari",
+              th: "D. อยากได้อุปกรณ์เบา ใช้ง่าย สำหรับทุกวัน",
+              vi: "D. Chỉ cần dụng cụ gọn nhẹ, đủ dùng hằng ngày",
+              ms: "D. Cukup alat harian yang ringan dan praktikal"
+            }
+          }
+        ]
+      },
+      {
+        title: {
+          zh: "第6题：你通常在哪种场景最在意自己的状态？",
+          en: "Q6: In which scenario do you care most about your look?",
+          id: "P6: Di situasi apa kamu paling peduli dengan penampilan?",
+          th: "ข้อ 6: สถานการณ์ไหนที่คุณใส่ใจลุคมากที่สุด?",
+          vi: "Câu 6: Bạn quan tâm ngoại hình nhất trong tình huống nào?",
+          ms: "Soalan 6: Dalam situasi apa anda paling menjaga penampilan?"
+        },
+        options: [
+          {
+            type: "survivor",
+            text: {
+              zh: "A. 户外、通勤、炎热环境",
+              en: "A. Outdoor, commuting, and hot weather",
+              id: "A. Aktivitas luar ruangan, perjalanan, cuaca panas",
+              th: "A. กลางแจ้ง เดินทาง และอากาศร้อน",
+              vi: "A. Ngoài trời, đi lại, thời tiết nóng",
+              ms: "A. Aktiviti luar, perjalanan, cuaca panas"
+            }
+          },
+          {
+            type: "lazy",
+            text: {
+              zh: "B. 赶时间出门、临时见人",
+              en: "B. Rushed departures and sudden meetups",
+              id: "B. Saat terburu-buru atau harus ketemu orang mendadak",
+              th: "B. ตอนรีบออกจากบ้านหรือมีนัดกะทันหัน",
+              vi: "B. Lúc vội ra ngoài hoặc gặp người đột xuất",
+              ms: "B. Ketika tergesa-gesa atau jumpa orang secara tiba-tiba"
+            }
+          },
+          {
+            type: "trendy",
+            text: {
+              zh: "C. 聚会、约会、拍照、社交活动",
+              en: "C. Dates, social events, and photo moments",
+              id: "C. Acara sosial, kencan, atau sesi foto",
+              th: "C. ปาร์ตี้ เดต ถ่ายรูป และกิจกรรมสังคม",
+              vi: "C. Tiệc, hẹn hò, chụp ảnh, hoạt động xã hội",
+              ms: "C. Majlis sosial, temu janji dan sesi bergambar"
+            }
+          },
+          {
+            type: "fresh",
+            text: {
+              zh: "D. 上课、上班、普通日常",
+              en: "D. School, work, and daily routine",
+              id: "D. Kuliah, kerja, dan aktivitas harian biasa",
+              th: "D. ไปเรียน ไปทำงาน และใช้ชีวิตประจำวัน",
+              vi: "D. Đi học, đi làm và sinh hoạt hằng ngày",
+              ms: "D. Ke kelas, ke pejabat dan rutin harian"
+            }
+          }
+        ]
+      },
+      {
+        title: {
+          zh: "第7题：如果推荐一套产品，你最希望它是什么感觉？",
+          en: "Q7: What feeling do you want from a recommended set?",
+          id: "P7: Jika direkomendasikan satu set produk, kamu ingin rasanya seperti apa?",
+          th: "ข้อ 7: ถ้าแนะนำเป็นเซ็ต คุณอยากให้ได้ความรู้สึกแบบไหน?",
+          vi: "Câu 7: Nếu được gợi ý một bộ sản phẩm, bạn muốn cảm giác nào?",
+          ms: "Soalan 7: Jika disyorkan satu set produk, anda mahu rasa yang bagaimana?"
+        },
+        options: [
+          {
+            type: "survivor",
+            text: {
+              zh: "A. 随时救场，快速补妆不狼狈",
+              en: "A. Emergency-ready touch-up anytime",
+              id: "A. Siap jadi penyelamat saat butuh touch-up cepat",
+              th: "A. ช่วยกู้หน้าได้ทันที เติมเมกอัพเร็วไม่พัง",
+              vi: "A. Cứu cánh mọi lúc, dặm nhanh không luống cuống",
+              ms: "A. Boleh selamatkan keadaan, touch-up cepat tanpa cemas"
+            }
+          },
+          {
+            type: "lazy",
+            text: {
+              zh: "B. 新手也会用，步骤少",
+              en: "B. Beginner-friendly with fewer steps",
+              id: "B. Pemula pun bisa, langkahnya sedikit",
+              th: "B. มือใหม่ใช้ได้ ขั้นตอนน้อย",
+              vi: "B. Người mới cũng dùng được, ít bước",
+              ms: "B. Mesra pemula, langkah lebih ringkas"
+            }
+          },
+          {
+            type: "trendy",
+            text: {
+              zh: "C. 一套搞定精致妆容，拍照更上镜",
+              en: "C. One set for polished, photo-ready glam",
+              id: "C. Satu set untuk hasil rapi dan lebih fotogenik",
+              th: "C. เซ็ตเดียวจบ ลุคเนี้ยบขึ้นกล้อง",
+              vi: "C. Một bộ là đủ cho makeup chỉn chu, lên ảnh đẹp",
+              ms: "C. Satu set lengkap untuk hasil kemas dan cantik dalam gambar"
+            }
+          },
+          {
+            type: "fresh",
+            text: {
+              zh: "D. 轻松维持清爽干净的状态",
+              en: "D. Easy to keep a clean, fresh look",
+              id: "D. Mudah mempertahankan look yang segar dan bersih",
+              th: "D. ดูสะอาดสดชื่นได้ง่ายตลอดวัน",
+              vi: "D. Dễ giữ vẻ sạch thoáng, tươi tắn",
+              ms: "D. Mudah kekalkan rupa segar dan bersih"
+            }
+          }
+        ]
+      },
+      {
+        title: {
+          zh: "第8题：你购买美妆类产品时最容易被什么打动？",
+          en: "Q8: What convinces you most when buying beauty products?",
+          id: "P8: Saat membeli produk kecantikan, apa yang paling meyakinkanmu?",
+          th: "ข้อ 8: ตอนซื้อสินค้าบิวตี้ อะไรทำให้คุณตัดสินใจง่ายที่สุด?",
+          vi: "Câu 8: Khi mua sản phẩm làm đẹp, điều gì thuyết phục bạn nhất?",
+          ms: "Soalan 8: Semasa membeli produk kecantikan, apa paling mempengaruhi anda?"
+        },
+        options: [
+          {
+            type: "survivor",
+            text: {
+              zh: "A. 明显解决出油脱妆问题",
+              en: "A. It clearly solves oil and makeup meltdown",
+              id: "A. Jelas mengatasi masalah minyak dan makeup luntur",
+              th: "A. แก้ปัญหาหน้ามันและเมกอัพหลุดได้ชัดเจน",
+              vi: "A. Giải quyết rõ rệt vấn đề dầu và trôi makeup",
+              ms: "A. Jelas membantu masalah minyak dan solekan luntur"
+            }
+          },
+          {
+            type: "lazy",
+            text: {
+              zh: "B. 使用简单，省时间省精力",
+              en: "B. Easy to use and saves time",
+              id: "B. Mudah dipakai, hemat waktu dan tenaga",
+              th: "B. ใช้ง่าย ประหยัดเวลาและแรง",
+              vi: "B. Dễ dùng, tiết kiệm thời gian và công sức",
+              ms: "B. Mudah guna, jimat masa dan tenaga"
+            }
+          },
+          {
+            type: "trendy",
+            text: {
+              zh: "C. 看起来更有质感、更有形象提升",
+              en: "C. Gives a refined upgrade to my image",
+              id: "C. Membuat tampilan lebih berkelas dan naik level",
+              th: "C. ช่วยยกระดับลุคให้ดูมีคุณภาพขึ้น",
+              vi: "C. Nâng tầm hình ảnh, trông có gu hơn",
+              ms: "C. Menjadikan imej lebih kemas dan berkualiti"
+            }
+          },
+          {
+            type: "fresh",
+            text: {
+              zh: "D. 日常舒服、自然、不容易踩雷",
+              en: "D. Comfortable, natural, and safe for daily use",
+              id: "D. Nyaman, natural, dan aman untuk harian",
+              th: "D. สบาย เป็นธรรมชาติ และใช้ทุกวันได้ไม่เสี่ยงพลาด",
+              vi: "D. Thoải mái, tự nhiên, dùng hằng ngày ít rủi ro",
+              ms: "D. Selesa, natural dan sesuai untuk kegunaan harian"
+            }
+          }
+        ]
+      }
+    ];
+
+    const resultMap = {
+      survivor: {
+        title: {
+          zh: "湿热生存王 💦",
+          en: "Humidity Survival Pro 💦",
+          id: "Ratu Tahan Lembap 💦",
+          th: "สายเอาตัวรอดอากาศชื้น 💦",
+          vi: "Chiến binh khí hậu ẩm nóng 💦",
+          ms: "Juara Bertahan Cuaca Lembap 💦"
+        },
+        lead: {
+          zh: "别人融妆的时候，你最需要一套能稳住场面的补妆方案。",
+          en: "When everyone else melts down, you need a kit that keeps your look under control.",
+          id: "Saat orang lain makeup-nya luntur, kamu butuh kit yang siap menstabilkan tampilan.",
+          th: "ตอนคนอื่นเมกอัพละลาย คุณต้องมีเซ็ตที่ช่วยคุมลุคให้อยู่หมัด",
+          vi: "Khi người khác xuống tông vì nóng ẩm, bạn cần bộ giúp giữ diện mạo ổn định.",
+          ms: "Saat orang lain hilang makeup, anda perlukan set yang kekalkan penampilan dengan stabil."
+        },
+        pain: {
+          zh: "你最在意的是高温、出油、脱妆带来的尴尬。妆容要扛得住天气和时间。",
+          en: "Heat, oil, and makeup breakdown are your biggest concerns. Your look has to survive weather and time.",
+          id: "Panas, minyak, dan luntur adalah masalah utama. Makeupmu harus tahan cuaca dan waktu.",
+          th: "คุณกังวลเรื่องความร้อน ความมัน และเมกอัพหลุด ลุคต้องอยู่ได้ทั้งวัน",
+          vi: "Bạn quan tâm nhất đến nóng, dầu và trôi makeup. Lớp makeup phải chịu được thời tiết lẫn thời gian.",
+          ms: "Anda paling risau tentang panas, minyak dan solekan luntur. Solekan perlu tahan cuaca dan masa."
+        },
+        advice: {
+          zh: "重点放在控油、定妆、便携补妆。妆面不必浓，但一定要稳。",
+          en: "Focus on oil control, setting, and portable touch-up tools. It doesn't need to be heavy, but it must stay put.",
+          id: "Fokus pada kontrol minyak, setting, dan alat touch-up portable.",
+          th: "เน้นคุมมัน ล็อกเมกอัพ และพกอุปกรณ์เติมระหว่างวัน",
+          vi: "Tập trung vào kiềm dầu, cố định lớp nền và bộ dặm tiện mang theo.",
+          ms: "Fokus pada kawalan minyak, setting dan alat touch-up mudah bawa."
+        },
+        reason: {
+          zh: "这套组合适合高温潮湿场景下随时补妆，帮助减少油光并维持清爽感。",
+          en: "This set is built for hot-humid days and fast touch-ups to cut shine and keep a fresh finish.",
+          id: "Set ini cocok untuk cuaca panas lembap agar touch-up cepat dan tetap segar.",
+          th: "เซ็ตนี้เหมาะกับอากาศร้อนชื้น ช่วยเติมลุคได้เร็วและลดความมัน",
+          vi: "Bộ này phù hợp thời tiết nóng ẩm, giúp dặm nhanh và giảm bóng dầu.",
+          ms: "Set ini sesuai untuk cuaca panas lembap, membantu touch-up cepat dan kekal segar."
+        },
+        cta: {
+          zh: "领取我的控油补妆组合",
+          en: "Get My Oil-Control Kit",
+          id: "Ambil Paket Oil-Control Saya",
+          th: "รับเซ็ตคุมมันของฉัน",
+          vi: "Nhận bộ kiềm dầu của tôi",
+          ms: "Dapatkan Set Kawalan Minyak Saya"
+        },
+        combo: [
+          {
+            image: imageBank.blotting,
+            name: { zh: "吸油纸", en: "Oil Blotting Sheets", id: "Kertas Penyerap Minyak", th: "กระดาษซับมัน", vi: "Giấy thấm dầu", ms: "Kertas Penyerap Minyak" },
+            desc: { zh: "先吸油再补妆，减少斑驳", en: "Blot oil first, then touch up for smoother finish", id: "Serap minyak dulu lalu touch-up agar lebih rapi", th: "ซับมันก่อนแล้วค่อยเติมเมกอัพให้เรียบขึ้น", vi: "Thấm dầu trước rồi dặm lại để lớp makeup mượt hơn", ms: "Serap minyak dahulu kemudian touch-up untuk hasil lebih sekata" }
+          },
+          {
+            image: imageBank.sponge,
+            name: { zh: "美妆蛋", en: "Beauty Sponge", id: "Sponge Makeup", th: "ฟองน้ำแต่งหน้า", vi: "Mút tán nền", ms: "Sponge Solekan" },
+            desc: { zh: "按压补妆，更服帖", en: "Press in product for better adherence", id: "Tap perlahan untuk hasil lebih menempel", th: "กดซับเพื่อให้เมกอัพแนบผิว", vi: "Dặm nhẹ để lớp nền bám tốt hơn", ms: "Tekap perlahan untuk kemasan lebih melekap" }
+          },
+          {
+            image: imageBank.compact,
+            name: { zh: "便携粉扑", en: "Portable Puff", id: "Puff Portabel", th: "พัฟพกพา", vi: "Bông phấn mini", ms: "Puff Mudah Alih" },
+            desc: { zh: "随身补妆不慌乱", en: "Quick refresh on the go", id: "Touch-up cepat saat bepergian", th: "เติมเมกอัพได้เร็วระหว่างวัน", vi: "Dặm nhanh khi di chuyển", ms: "Touch-up pantas ketika bergerak" }
+          },
+          {
+            image: imageBank.setting,
+            name: { zh: "定妆产品", en: "Setting Product", id: "Produk Setting", th: "ผลิตภัณฑ์ล็อกเมกอัพ", vi: "Sản phẩm cố định makeup", ms: "Produk Setting" },
+            desc: { zh: "延长持妆，减少泛油", en: "Lock makeup longer and reduce shine", id: "Memperpanjang ketahanan makeup", th: "ช่วยล็อกเมกอัพให้อยู่ทนนาน", vi: "Giữ lớp makeup lâu hơn, giảm bóng dầu", ms: "Memanjangkan ketahanan solekan dan kurangkan kilat" }
+          }
+        ],
+        index: { stable: 92, quick: 74, trendy: 66, fresh: 72 }
+      },
+      lazy: {
+        title: {
+          zh: "懒人速成派 ⚡",
+          en: "Quick-Start Minimalist ⚡",
+          id: "Si Praktis Cepat ⚡",
+          th: "สายแต่งไว ⚡",
+          vi: "Phái nhanh gọn ⚡",
+          ms: "Gaya Pantas Minimal ⚡"
+        },
+        lead: {
+          zh: "你不想被复杂步骤绑住，只想快速拥有体面状态。",
+          en: "You want to look presentable fast without complicated steps.",
+          id: "Kamu ingin tampil rapi dengan cepat tanpa langkah ribet.",
+          th: "คุณอยากดูดีแบบเร็ว ๆ โดยไม่ต้องหลายขั้นตอน",
+          vi: "Bạn muốn gọn nhẹ, vào việc nhanh nhưng vẫn chỉnh chu.",
+          ms: "Anda mahu nampak kemas dengan cepat tanpa langkah rumit."
+        },
+        pain: {
+          zh: "你不是不想变好看，而是不想花太多时间学习和操作。",
+          en: "You care about looking good, but not spending too much time learning and applying.",
+          id: "Bukan tidak ingin tampil bagus, tapi tidak mau menghabiskan banyak waktu.",
+          th: "ไม่ใช่ไม่อยากสวย แต่ไม่อยากเสียเวลาเยอะ",
+          vi: "Không phải bạn không muốn đẹp, chỉ là không muốn tốn quá nhiều thời gian.",
+          ms: "Bukan anda tidak mahu nampak cantik, cuma tidak mahu ambil masa terlalu lama."
+        },
+        advice: {
+          zh: "选择步骤少、上手快、容错率高的工具和基础产品。",
+          en: "Go for fewer-step, easy-control products with high forgiveness.",
+          id: "Pilih produk dengan langkah singkat dan mudah dikontrol.",
+          th: "เลือกของที่ใช้ง่าย ขั้นตอนน้อย และพลาดยาก",
+          vi: "Chọn sản phẩm ít bước, dễ dùng, khó lỗi.",
+          ms: "Pilih produk langkah ringkas, mudah guna dan kurang risiko silap."
+        },
+        reason: {
+          zh: "适合新手和赶时间场景，用最短步骤搞定基础妆容。",
+          en: "Great for beginners and rushed moments: minimal steps, clean results.",
+          id: "Cocok untuk pemula dan momen buru-buru, langkah singkat hasil rapi.",
+          th: "เหมาะกับมือใหม่และวันที่รีบ แต่งน้อยแต่ดูดี",
+          vi: "Phù hợp cho người mới và lúc vội, ít bước mà vẫn ổn định.",
+          ms: "Sesuai untuk pemula dan waktu tergesa-gesa, langkah minimum hasil kemas."
+        },
+        cta: {
+          zh: "领取我的快速出门组合",
+          en: "Get My Quick-Out Kit",
+          id: "Ambil Paket Siap Berangkat",
+          th: "รับเซ็ตแต่งไว",
+          vi: "Nhận bộ trang điểm nhanh",
+          ms: "Dapatkan Set Cepat Siap"
+        },
+        combo: [
+          {
+            image: imageBank.brow,
+            name: { zh: "一次性眉卡", en: "Eyebrow Stencil", id: "Stencil Alis", th: "แผ่นเขียนคิ้ว", vi: "Khuôn kẻ mày", ms: "Stencil Kening" },
+            desc: { zh: "快速定型，减少失误", en: "Fast shape guide with less mistakes", id: "Membentuk alis lebih cepat dan minim salah", th: "ช่วยขึ้นทรงคิ้วไวและพลาดน้อย", vi: "Định hình nhanh, giảm lỗi khi vẽ", ms: "Bentuk kening cepat dengan risiko silap lebih rendah" }
+          },
+          {
+            image: imageBank.sponge,
+            name: { zh: "美妆蛋", en: "Beauty Sponge", id: "Sponge Makeup", th: "ฟองน้ำแต่งหน้า", vi: "Mút tán nền", ms: "Sponge Solekan" },
+            desc: { zh: "新手也容易上手", en: "Easy blending for beginners", id: "Mudah dipakai untuk pemula", th: "เกลี่ยง่ายแม้เป็นมือใหม่", vi: "Dễ tán đều cho người mới", ms: "Mudah blending untuk pemula" }
+          },
+          {
+            image: imageBank.base,
+            name: { zh: "简易底妆产品", en: "Simple Base Product", id: "Base Makeup Praktis", th: "รองพื้นแบบง่าย", vi: "Sản phẩm nền đơn giản", ms: "Produk Asas Ringkas" },
+            desc: { zh: "步骤更少，出门更快", en: "Fewer steps, faster routine", id: "Langkah lebih sedikit, siap lebih cepat", th: "ลดขั้นตอน แต่งเสร็จไว", vi: "Ít bước hơn, ra ngoài nhanh hơn", ms: "Kurang langkah, lebih cepat siap" }
+          },
+          {
+            image: imageBank.mirror,
+            name: { zh: "随身小镜子", en: "Pocket Mirror", id: "Cermin Mini", th: "กระจกพกพา", vi: "Gương mini", ms: "Cermin Poket" },
+            desc: { zh: "随时检查状态", en: "Quick check anytime", id: "Cek penampilan kapan saja", th: "เช็กลุคได้ทุกเวลา", vi: "Kiểm tra nhanh mọi lúc", ms: "Semak penampilan bila-bila masa" }
+          }
+        ],
+        index: { stable: 70, quick: 93, trendy: 64, fresh: 80 }
+      },
+      trendy: {
+        title: {
+          zh: "精致潮人 ✨",
+          en: "Polished Trendsetter ✨",
+          id: "Trendsetter Rapi ✨",
+          th: "สายลุคเนี้ยบ ✨",
+          vi: "Tín đồ tinh chỉnh ✨",
+          ms: "Trendsetter Kemas ✨"
+        },
+        lead: {
+          zh: "你适合在人群里被注意到，细节越到位，气场越在线。",
+          en: "You shine in social scenes. The better the details, the stronger your presence.",
+          id: "Kamu cocok jadi pusat perhatian; detail yang tepat bikin aura makin kuat.",
+          th: "คุณเหมาะกับลุคที่โดดเด่น ยิ่งเก็บรายละเอียดดี ยิ่งดูมีพลัง",
+          vi: "Bạn hợp kiểu nổi bật, càng chăm chi tiết càng có thần thái.",
+          ms: "Anda sesuai menonjol dalam crowd; lebih detail, lebih menyerlah aura."
+        },
+        pain: {
+          zh: "你在意的不只是有没有化，而是够不够精致、够不上镜。",
+          en: "It's not just about wearing makeup, it's about looking refined and camera-ready.",
+          id: "Bukan sekadar pakai makeup, tapi harus terlihat refined dan fotogenik.",
+          th: "ไม่ใช่แค่แต่งหน้า แต่ต้องดูเนี้ยบและขึ้นกล้อง",
+          vi: "Không chỉ là có makeup, mà là đủ tinh tế và lên ảnh đẹp.",
+          ms: "Bukan sekadar bersolek, tetapi perlu kemas dan cantik di kamera."
+        },
+        advice: {
+          zh: "重点优化底妆细节、面部修饰和整体氛围感。",
+          en: "Refine base detail, feature definition, and overall aesthetic mood.",
+          id: "Fokus pada detail base, contour fitur, dan nuansa keseluruhan.",
+          th: "เน้นรายละเอียดผิว งานปรับโครงหน้า และบรรยากาศโดยรวม",
+          vi: "Tối ưu chi tiết nền, đường nét gương mặt và tổng thể khí chất.",
+          ms: "Fokus pada detail asas, definisi wajah dan mood keseluruhan."
+        },
+        reason: {
+          zh: "这套更适合追求上镜感、精致氛围感和社交场景表现。",
+          en: "This set supports polished details, better photos, and elevated social presence.",
+          id: "Set ini cocok untuk hasil lebih rapi, lebih fotogenik, dan tampil menonjol.",
+          th: "เซ็ตนี้ช่วยให้ลุคเนี้ยบขึ้นกล้องและโดดเด่นในงานสังคม",
+          vi: "Bộ này giúp bạn lên ảnh đẹp hơn và nổi bật trong bối cảnh xã hội.",
+          ms: "Set ini sesuai untuk hasil kemas, cantik bergambar dan menyerlah di acara sosial."
+        },
+        cta: {
+          zh: "领取我的精致上镜组合",
+          en: "Get My Camera-Ready Kit",
+          id: "Ambil Paket Camera-Ready",
+          th: "รับเซ็ตลุคขึ้นกล้อง",
+          vi: "Nhận bộ lên ảnh tinh chỉnh",
+          ms: "Dapatkan Set Camera-Ready Saya"
+        },
+        combo: [
+          {
+            image: imageBank.brushes,
+            name: { zh: "精细刷具套装", en: "Precision Brush Set", id: "Set Kuas Detail", th: "เซ็ตแปรงละเอียด", vi: "Bộ cọ chi tiết", ms: "Set Berus Detail" },
+            desc: { zh: "细节更好掌控", en: "Better control for detail work", id: "Kontrol detail lebih presisi", th: "ควบคุมรายละเอียดได้ดีขึ้น", vi: "Kiểm soát chi tiết tốt hơn", ms: "Kawalan detail yang lebih tepat" }
+          },
+          {
+            image: imageBank.concealer,
+            name: { zh: "遮瑕产品", en: "Concealer", id: "Concealer", th: "คอนซีลเลอร์", vi: "Che khuyết điểm", ms: "Concealer" },
+            desc: { zh: "局部修饰更干净", en: "Clean up targeted areas", id: "Menyamarkan area tertentu dengan rapi", th: "เก็บจุดเล็ก ๆ ให้ผิวเนียนขึ้น", vi: "Xử lý điểm nhỏ, làm tổng thể sạch hơn", ms: "Kemaskan kawasan tertentu dengan lebih bersih" }
+          },
+          {
+            image: imageBank.lightBase,
+            name: { zh: "轻薄粉底", en: "Lightweight Foundation", id: "Foundation Ringan", th: "รองพื้นบางเบา", vi: "Nền mỏng nhẹ", ms: "Foundation Ringan" },
+            desc: { zh: "兼顾服帖与质感", en: "Balance skin-like feel with polish", id: "Ringan tapi tetap terlihat rapi", th: "บางเบาแต่ยังดูเนียนสวย", vi: "Mỏng nhẹ mà vẫn có độ chỉn chu", ms: "Ringan pada kulit tetapi masih nampak kemas" }
+          },
+          {
+            image: imageBank.eyeshadow,
+            name: { zh: "基础眼影盘", en: "Basic Eyeshadow Palette", id: "Palet Eyeshadow Dasar", th: "พาเลตอายแชโดว์พื้นฐาน", vi: "Bảng mắt cơ bản", ms: "Palet Eyeshadow Asas" },
+            desc: { zh: "提升上镜氛围", en: "Boost camera-friendly mood", id: "Meningkatkan nuansa look saat difoto", th: "เพิ่มมิติและอารมณ์ลุคเวลาถ่ายรูป", vi: "Tăng chiều sâu và hiệu ứng lên ảnh", ms: "Meningkatkan mood dan dimensi untuk foto" }
+          }
+        ],
+        index: { stable: 78, quick: 68, trendy: 95, fresh: 71 }
+      },
+      fresh: {
+        title: {
+          zh: "清爽日常党 🌿",
+          en: "Fresh Everyday Natural 🌿",
+          id: "Natural Harian Segar 🌿",
+          th: "สายธรรมชาติสดใส 🌿",
+          vi: "Phong cách nhẹ nhàng hằng ngày 🌿",
+          ms: "Natural Harian Segar 🌿"
+        },
+        lead: {
+          zh: "你想要的是舒服、自然、没有负担的好状态。",
+          en: "You want a comfortable, natural look with zero heaviness.",
+          id: "Kamu mengutamakan look yang nyaman, natural, dan ringan.",
+          th: "คุณต้องการลุคสบาย ๆ ธรรมชาติ และไม่หนักหน้า",
+          vi: "Bạn ưu tiên cảm giác nhẹ, thoải mái và tự nhiên.",
+          ms: "Anda mahukan solekan yang selesa, natural dan tidak berat."
+        },
+        pain: {
+          zh: "你不追求浓妆存在感，更看重轻盈干净、稳定日常妆感。",
+          en: "You don't need heavy glam. You value light, clean, and dependable daily makeup.",
+          id: "Kamu tidak mengejar makeup tebal, tapi ingin hasil ringan dan bersih.",
+          th: "คุณไม่เน้นเมกอัพจัดจ้าน แต่อยากได้ลุคเบาและดูสะอาด",
+          vi: "Bạn không cần makeup đậm, chỉ cần lớp nền nhẹ và ổn định mỗi ngày.",
+          ms: "Anda tidak mengejar solekan tebal, lebih penting rasa ringan dan bersih setiap hari."
+        },
+        advice: {
+          zh: "以轻薄底妆和基础控油为主，尽量减少厚重感。",
+          en: "Prioritize lightweight base + basic oil control to keep things breathable.",
+          id: "Fokus pada base ringan dan kontrol minyak dasar.",
+          th: "เน้นรองพื้นบางเบาและคุมมันแบบพอดี",
+          vi: "Ưu tiên nền mỏng nhẹ và kiểm soát dầu cơ bản.",
+          ms: "Utamakan asas ringan dan kawalan minyak asas."
+        },
+        reason: {
+          zh: "适合通勤、上课、普通日常使用，维持自然清爽状态。",
+          en: "Great for commute, school, and daily routines while staying naturally fresh.",
+          id: "Cocok untuk kerja, kuliah, dan aktivitas harian agar tetap segar natural.",
+          th: "เหมาะกับทำงาน เรียน และชีวิตประจำวัน ให้ลุคสดใสเป็นธรรมชาติ",
+          vi: "Phù hợp đi làm, đi học và sinh hoạt hằng ngày với cảm giác nhẹ thoáng.",
+          ms: "Sesuai untuk kerja, kelas dan rutin harian dengan rupa segar natural."
+        },
+        cta: {
+          zh: "领取我的轻妆清爽组合",
+          en: "Get My Fresh Daily Kit",
+          id: "Ambil Paket Natural Harian",
+          th: "รับเซ็ตลุคเบาสบาย",
+          vi: "Nhận bộ makeup nhẹ hằng ngày",
+          ms: "Dapatkan Set Solekan Harian Segar"
+        },
+        combo: [
+          {
+            image: imageBank.blotting,
+            name: { zh: "吸油纸", en: "Oil Blotting Sheets", id: "Kertas Penyerap Minyak", th: "กระดาษซับมัน", vi: "Giấy thấm dầu", ms: "Kertas Penyerap Minyak" },
+            desc: { zh: "减少油光，维持干净妆面", en: "Control shine while keeping skin natural", id: "Mengurangi kilap tanpa membuat makeup berat", th: "ลดความมันโดยยังคงลุคเบาสบาย", vi: "Giảm bóng dầu mà vẫn giữ lớp makeup tự nhiên", ms: "Kurangkan kilat sambil kekalkan kemasan natural" }
+          },
+          {
+            image: imageBank.puff,
+            name: { zh: "小粉扑", en: "Mini Puff", id: "Puff Mini", th: "พัฟขนาดเล็ก", vi: "Bông phấn nhỏ", ms: "Puff Mini" },
+            desc: { zh: "局部补妆更轻盈", en: "Soft spot touch-up without caking", id: "Touch-up area kecil tanpa terasa tebal", th: "เติมเฉพาะจุดได้เบา ๆ ไม่หนา", vi: "Dặm cục bộ nhẹ nhàng, không dày", ms: "Touch-up kawasan kecil tanpa rasa tebal" }
+          },
+          {
+            image: imageBank.foundation,
+            name: { zh: "轻薄底妆产品", en: "Sheer Base Product", id: "Base Makeup Tipis", th: "เบสเมกอัพบางเบา", vi: "Sản phẩm nền mỏng nhẹ", ms: "Produk Asas Nipis" },
+            desc: { zh: "日常提气色，清爽无负担", en: "Everyday boost with breathable feel", id: "Mencerahkan wajah untuk harian tanpa berat", th: "ช่วยให้หน้าดูสดใสโดยไม่หนักผิว", vi: "Tăng sắc khí tự nhiên, nhẹ mặt mỗi ngày", ms: "Naikkan seri harian dengan rasa ringan" }
+          }
+        ],
+        index: { stable: 76, quick: 82, trendy: 62, fresh: 94 }
+      }
+    };
+
+    const indexKeys = ["stable", "quick", "trendy", "fresh"];
+    const optionLetters = ["A", "B", "C", "D"];
+
+    const hero = document.getElementById("hero");
+    const editionChip = document.getElementById("editionChip");
+    const langLabel = document.getElementById("langLabel");
+    const langSelect = document.getElementById("langSelect");
+    const musicToggle = document.getElementById("musicToggle");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroSubtitle = document.getElementById("heroSubtitle");
+    const heroHint = document.getElementById("heroHint");
+
+    const startBtn = document.getElementById("startBtn");
+    const quizSection = document.getElementById("quizSection");
+    const resultSection = document.getElementById("resultSection");
+
+    const questionCounter = document.getElementById("questionCounter");
+    const progressBar = document.getElementById("progressBar");
+    const questionBox = document.getElementById("questionBox");
+    const questionTitle = document.getElementById("questionTitle");
+    const optionsContainer = document.getElementById("optionsContainer");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const resultBadge = document.getElementById("resultBadge");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultLead = document.getElementById("resultLead");
+    const resultPain = document.getElementById("resultPain");
+    const resultAdvice = document.getElementById("resultAdvice");
+    const resultCombo = document.getElementById("resultCombo");
+    const resultReason = document.getElementById("resultReason");
+    const indexWrap = document.getElementById("indexWrap");
+
+    const painHeading = document.getElementById("painHeading");
+    const adviceHeading = document.getElementById("adviceHeading");
+    const comboHeading = document.getElementById("comboHeading");
+    const reasonHeading = document.getElementById("reasonHeading");
+    const indexHeading = document.getElementById("indexHeading");
+    const sourceNote = document.getElementById("sourceNote");
+    const shareTip = document.getElementById("shareTip");
+
+    const ctaBtn = document.getElementById("ctaBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    const bgm = document.getElementById("bgm");
+
+    let currentLang = "zh";
+    let currentQuestionIndex = 0;
+    let lastResultType = null;
+    const answers = new Array(questions.length).fill(null);
+    let musicPlaying = false;
+    let autoPlayResumeHandler = null;
+
+    function t(key) {
+      return (uiText[currentLang] && uiText[currentLang][key]) || uiText.zh[key] || "";
+    }
+
+    function pickText(value) {
+      if (typeof value === "string") return value;
+      return value[currentLang] || value.zh || "";
+    }
+
+    function renderStaticText() {
+      document.title = t("docTitle");
+      editionChip.textContent = t("edition");
+      langLabel.textContent = t("langLabel");
+      heroTitle.textContent = t("heroTitle");
+      heroSubtitle.textContent = t("heroSubtitle");
+      startBtn.textContent = t("startBtn");
+      heroHint.textContent = t("heroHint");
+      prevBtn.textContent = t("prev");
+      resultBadge.textContent = t("resultBadge");
+      painHeading.textContent = t("painTitle");
+      adviceHeading.textContent = t("adviceTitle");
+      comboHeading.textContent = t("comboTitle");
+      reasonHeading.textContent = t("reasonTitle");
+      indexHeading.textContent = t("indexTitle");
+      sourceNote.textContent = t("sourceNote");
+      shareTip.textContent = t("shareTip");
+      ctaBtn.textContent = t("buyNow");
+      restartBtn.textContent = t("restart");
+      updateMusicButton();
+    }
+
+    function renderQuestion() {
+      const item = questions[currentQuestionIndex];
+      const countText = t("qCounter")
+        .replace("{current}", String(currentQuestionIndex + 1))
+        .replace("{total}", String(questions.length));
+
+      questionCounter.textContent = countText;
+      progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+      questionTitle.textContent = pickText(item.title);
+
+      optionsContainer.innerHTML = "";
+      item.options.forEach((option, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.letter = optionLetters[idx] || "";
+        btn.textContent = pickText(option.text);
+
+        if (answers[currentQuestionIndex] === idx) {
+          btn.classList.add("selected");
+        }
+
+        btn.addEventListener("click", () => {
+          answers[currentQuestionIndex] = idx;
+          renderQuestion();
+        });
+
+        optionsContainer.appendChild(btn);
+      });
+
+      prevBtn.style.visibility = currentQuestionIndex === 0 ? "hidden" : "visible";
+      nextBtn.textContent = currentQuestionIndex === questions.length - 1 ? t("viewResult") : t("next");
+
+      questionBox.classList.remove("fade-in");
+      void questionBox.offsetWidth;
+      questionBox.classList.add("fade-in");
+    }
+
+    function hasCurrentAnswer() {
+      return answers[currentQuestionIndex] !== null;
+    }
+
+    function getFinalType() {
+      let survivorScore = 0;
+      let lazyScore = 0;
+      let trendyScore = 0;
+      let freshScore = 0;
+
+      answers.forEach((answerIndex, qIndex) => {
+        if (answerIndex === null) return;
+        const type = questions[qIndex].options[answerIndex].type;
+        if (type === "survivor") survivorScore += 1;
+        if (type === "lazy") lazyScore += 1;
+        if (type === "trendy") trendyScore += 1;
+        if (type === "fresh") freshScore += 1;
+      });
+
+      const scores = {
+        survivor: survivorScore,
+        trendy: trendyScore,
+        lazy: lazyScore,
+        fresh: freshScore
+      };
+
+      const priority = ["survivor", "trendy", "lazy", "fresh"];
+      let finalType = priority[0];
+      let maxScore = -1;
+
+      priority.forEach((type) => {
+        if (scores[type] > maxScore) {
+          maxScore = scores[type];
+          finalType = type;
+        }
+      });
+
+      return finalType;
+    }
+
+    function renderIndex(data) {
+      indexWrap.innerHTML = "";
+      const indexLabelMap = {
+        stable: t("indexStable"),
+        quick: t("indexQuick"),
+        trendy: t("indexTrendy"),
+        fresh: t("indexFresh")
+      };
+
+      indexKeys.forEach((key) => {
+        const value = data[key];
+        const row = document.createElement("div");
+        row.className = "index-row";
+        row.innerHTML = `
+          <span>${indexLabelMap[key]}</span>
+          <div class="index-track"><div class="index-fill"></div></div>
+          <strong>${value}</strong>
+        `;
+        indexWrap.appendChild(row);
+
+        const fill = row.querySelector(".index-fill");
+        requestAnimationFrame(() => {
+          fill.style.width = `${value}%`;
+        });
+      });
+    }
+
+    function renderResult(type) {
+      lastResultType = type;
+      const data = resultMap[type];
+      resultTitle.textContent = pickText(data.title);
+      resultLead.textContent = pickText(data.lead);
+      resultPain.textContent = pickText(data.pain);
+      resultAdvice.textContent = pickText(data.advice);
+      resultReason.textContent = pickText(data.reason);
+      ctaBtn.textContent = pickText(data.cta);
+
+      resultCombo.innerHTML = "";
+      data.combo.forEach((product) => {
+        const li = document.createElement("li");
+        li.className = "product-card";
+        li.innerHTML = `
+          <div class="product-thumb">
+            <img src="${encodeURI(product.image)}" alt="${pickText(product.name)}" loading="lazy" />
+          </div>
+          <div class="product-meta">
+            <h4 class="product-name">${pickText(product.name)}</h4>
+            <p class="product-desc">${pickText(product.desc)}</p>
+          </div>
+        `;
+        resultCombo.appendChild(li);
+      });
+
+      renderIndex(data.index);
+    }
+
+    function scrollToElement(el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function clearAutoPlayFallback() {
+      if (!autoPlayResumeHandler) return;
+      document.removeEventListener("pointerdown", autoPlayResumeHandler);
+      document.removeEventListener("keydown", autoPlayResumeHandler);
+      autoPlayResumeHandler = null;
+    }
+
+    function bindAutoPlayFallback() {
+      if (autoPlayResumeHandler) return;
+      autoPlayResumeHandler = async () => {
+        try {
+          if (!musicPlaying) {
+            await bgm.play();
+            musicPlaying = true;
+            updateMusicButton();
+          }
+        } catch (err) {
+          musicPlaying = false;
+          updateMusicButton();
+        } finally {
+          clearAutoPlayFallback();
+        }
+      };
+
+      document.addEventListener("pointerdown", autoPlayResumeHandler, { once: true });
+      document.addEventListener("keydown", autoPlayResumeHandler, { once: true });
+    }
+
+    async function autoStartMusic() {
+      try {
+        await bgm.play();
+        musicPlaying = true;
+        updateMusicButton();
+        clearAutoPlayFallback();
+      } catch (err) {
+        musicPlaying = false;
+        updateMusicButton();
+        bindAutoPlayFallback();
+      }
+    }
+
+    async function toggleMusic() {
+      try {
+        if (musicPlaying) {
+          bgm.pause();
+          musicPlaying = false;
+          updateMusicButton();
+          clearAutoPlayFallback();
+          return;
+        }
+
+        await bgm.play();
+        musicPlaying = true;
+        updateMusicButton();
+        clearAutoPlayFallback();
+      } catch (err) {
+        musicPlaying = false;
+        updateMusicButton();
+        bindAutoPlayFallback();
+      }
+    }
+
+    function updateMusicButton() {
+      musicToggle.classList.toggle("active", musicPlaying);
+      musicToggle.setAttribute("aria-pressed", String(musicPlaying));
+      musicToggle.textContent = musicPlaying ? t("musicOff") : t("musicOn");
+    }
+
+    function startQuiz() {
+      quizSection.classList.add("active");
+      resultSection.classList.remove("active");
+      renderQuestion();
+      scrollToElement(quizSection);
+    }
+
+    function restartQuiz() {
+      currentQuestionIndex = 0;
+      answers.fill(null);
+      lastResultType = null;
+      resultSection.classList.remove("active");
+      quizSection.classList.remove("active");
+      scrollToElement(hero);
+    }
+
+    function movePrev() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex -= 1;
+        renderQuestion();
+      }
+    }
+
+    function moveNext() {
+      if (!hasCurrentAnswer()) {
+        alert(t("chooseAlert"));
+        return;
+      }
+
+      if (currentQuestionIndex < questions.length - 1) {
+        currentQuestionIndex += 1;
+        renderQuestion();
+        return;
+      }
+
+      const finalType = getFinalType();
+      renderResult(finalType);
+      resultSection.classList.add("active");
+      scrollToElement(resultSection);
+    }
+
+    function updateLanguage(lang) {
+      currentLang = lang;
+      renderStaticText();
+
+      if (quizSection.classList.contains("active")) {
+        renderQuestion();
+      }
+
+      if (resultSection.classList.contains("active") && lastResultType) {
+        renderResult(lastResultType);
+      }
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    prevBtn.addEventListener("click", movePrev);
+    nextBtn.addEventListener("click", moveNext);
+    restartBtn.addEventListener("click", restartQuiz);
+    musicToggle.addEventListener("click", toggleMusic);
+
+    langSelect.addEventListener("change", (event) => {
+      updateLanguage(event.target.value);
+    });
+
+    renderStaticText();
+    renderQuestion();
+    quizSection.classList.remove("active");
+    bgm.volume = 0.55;
+    autoStartMusic();
+  </script>
+</body>
+</html>
